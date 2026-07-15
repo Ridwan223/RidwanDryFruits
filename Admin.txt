@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+</head>
+<body>
+
+<h2>Admin Login</h2>
+
+<input type="password" id="passInput" placeholder="Enter Password">
+<button onclick="doLogin()">Login</button>
+
+<p id="loginErr" style="color:red;"></p>
+
+<script>
+let ADMIN_KEY = "";
+
+async function loadStats() {
+    return new Promise((resolve, reject) => {
+        if (ADMIN_KEY === "Ridwan@2601") {
+            resolve();
+        } else {
+            reject();
+        }
+    });
+}
+
+function doLogin() {
+    const pass = document.getElementById('passInput').value;
+
+    if (!pass) return;
+
+    ADMIN_KEY = pass;
+
+    loadStats()
+        .then(() => {
+            alert("Login Successful!");
+        })
+        .catch(() => {
+            document.getElementById('loginErr').textContent =
+                'Wrong password. Try again.';
+            ADMIN_KEY = '';
+        });
+}
+</script>
+
+</body>
+</html>

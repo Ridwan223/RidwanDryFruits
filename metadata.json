@@ -1,0 +1,6 @@
+{
+  "name": "Ridwan Kashmiri Dry Fruits",
+  "description": "Premium online store for pure Kashmiri dry fruits, saffron, almonds, and walnuts, featuring integrated Stripe payments and live logistics/shipping tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

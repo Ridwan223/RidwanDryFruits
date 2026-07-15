@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+  header{
+background:
+linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url('https://images.lifestyleasia.com/wp-content/uploads/sites/7/2023/02/07141814/Saffron-hero-1600x900.jpg?tr=w-1600');
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:30px 20px;
+}
+
+.hero{
+background:
+linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+url('https://images.lifestyleasia.com/wp-content/uploads/sites/7/2023/02/07141814/Saffron-hero-1600x900.jpg?tr=w-1600');
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+padding:150px 20px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+header{
+background:
+linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+url('https://saffrac.art/cdn/shop/articles/product.jpg?v=1738691578');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+color:white;
+text-align:center;
+padding:30px 20px;
+}
+
+.hero{
+background:
+linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+url('https://t3.ftcdn.net/jpg/03/16/90/28/360_F_316902872_1vCzXTYdvOFt5hcoc8r8udpyCuMm4ahv.jpg');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+color:white;
+text-align:center;
+padding:150px 20px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:22px;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:30px 0;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+}
+
+.price{
+color:#2d5a27;
+font-weight:bold;
+font-size:20px;
+margin-top:10px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2d5a27;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px;
+}
+
+.cart{
+background:white;
+padding:20px;
+margin-top:30px;
+border-radius:10px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px;
+border-radius:50px;
+color:white;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1><p style="color:red;">RIDWAN_SIR</p></h1> <p><h2>(PANDIT TRADERS CIRCLE ROAD TAHAB CROSSING PUL 192301)</h2></p> <h1><p><p style="color:black;">KASHMIRI DRY FRUIT</p></p1></h1>
+<p>Premium Kashmiri Products</p>
+</header>
+
+<section class="hero">
+<h1><p style="color:black;"> From Kashmir</p></h1>
+<p> <p style="color:red;"> Pure Saffron, Almond Giri & Walnut Giri</p></p>
+  <p style="color:yellow"><h1>Pure Kashmiri saffron</h1></p> <h2><p><b><p style="color:black;">Pure Kashmiri saffron is known for its rich aroma, deep crimson color, and premium quality. It is packed with antioxidants that help boost mood, support heart health, improve skin glow, and promote overall well-being. </b></p></h2></p>
+  <h1><b><p style="color:yellow">Almond Giri:</b></h1></p> <h2><p style="color:black;">High-quality almonds provide a concentrated dose of healthy fats, plant protein, dietary fiber, and Vitamin E, delivering major health benefits with a small daily handful.</h2></p> 
+  <h1><b><p style="color:yellow">Walnut Giri:</b></h1></p> <h2><p style="color:black;">Rich in healthy omega-3 fats, antioxidants, and fiber, these nuts provide concentrated whole-food benefits.</h2></p>
+
+</section>
+
+<div class="container">
+
+<h2>Products</h2>
+
+<div class="products" id="products"></div>
+
+<div class="cart">
+
+<h2>Shopping Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<h3>Total ₹ <span id="total">0</span></h3>
+
+<br>
+
+<h2>Place Order</h2>
+
+<input id="name" placeholder="Customer Name">
+
+<input id="phone" placeholder="Phone Number">
+
+<textarea id="address" placeholder="Delivery Address"></textarea>
+
+<button onclick="submitOrder()">
+Submit Order
+</button>
+
+</div>
+
+</div>
+
+<a
+class="whatsapp"
+href="https://wa.me/918825020497"
+target="_blank">
+WhatsApp
+</a>
+
+<script>
+
+let cart=[];
+let total=0;
+
+google.script.run
+.withSuccessHandler(loadProducts)
+.getProducts();
+
+function loadProducts(products){
+
+let html='';
+
+products.forEach(product=>{
+
+html += `
+<div class="card">
+
+<img src="${product.image}">
+
+<div class="card-body">
+
+<h3>${product.name}</h3>
+
+<p class="price">
+₹${product.price} / ${product.unit}
+</p>
+
+<button onclick="addToCart('${product.name}',${product.price})">
+Add To Cart
+</button>
+
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("products").innerHTML=html;
+
+}
+
+function addToCart(product,price){
+
+cart.push({
+product:product,
+price:price
+});
+
+total += price;
+
+document.getElementById("total").innerText=total;
+
+let li=document.createElement("li");
+
+li.innerText = product + " - ₹" + price;
+
+document.getElementById("cartItems").appendChild(li);
+
+}
+
+function submitOrder(){
+
+const orderData={
+
+name:document.getElementById("name").value,
+
+phone:document.getElementById("phone").value,
+
+address:document.getElementById("address").value,
+
+cart:cart,
+
+total:total
+
+};
+
+google.script.run
+.withSuccessHandler(function(response){
+
+alert(response.message);
+
+cart=[];
+total=0;
+
+document.getElementById("cartItems").innerHTML="";
+document.getElementById("total").innerText="0";
+
+})
+.saveOrder(orderData);
+
+}
+
+</script>
+
+</body>
+</html>
